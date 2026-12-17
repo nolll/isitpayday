@@ -1,6 +1,7 @@
 import { resolve } from 'path';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import { sri } from 'vite-plugin-sri3';
 
 const getChunks = (id: string) => (id.includes('node_modules') ? 'vendors' : null);
 
@@ -23,7 +24,7 @@ export default defineConfig({
   resolve: {
     alias: getAlias(),
   },
-  plugins: [react()],
+  plugins: [react(), sri({ ignoreMissingAsset: true })],
   server: {
     port: 9000,
     proxy: getProxy(),
