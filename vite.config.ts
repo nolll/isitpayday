@@ -24,7 +24,7 @@ export default defineConfig({
   resolve: {
     alias: getAlias(),
   },
-  plugins: [react(), sri({ ignoreMissingAsset: true })],
+  plugins: [react(), sri()],
   server: {
     port: 9000,
     proxy: getProxy(),
